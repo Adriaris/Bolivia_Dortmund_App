@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { useScrollLock } from '@/lib/scroll-lock'
 import { useAnimatedClose } from '@/lib/use-animated-close'
@@ -36,7 +37,11 @@ export default function Modal({ title, onClose, children, bare = false, closable
   // Bloquea el scroll de la página (en <html>, ver lib/scroll-lock.ts)
   useScrollLock()
 
-  return (
+  // Portal a <body>: el modal no depende de los contextos de apilamiento de la
+  // página (header sticky z-10, animaciones…) y siempre queda sobre el menú inferior.
+  if (typeof document === 'undefined') return null
+
+  return createPortal(
     <div
       ref={backdropRef}
       data-closing={closing || undefined}
@@ -81,6 +86,7 @@ export default function Modal({ title, onClose, children, bare = false, closable
           </>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState, useRef, useCallback } from 'react'
+import { createPortal } from 'react-dom'
 import type { LeagueResult } from '@/lib/types'
 import { getLeagueResultsByTeam } from '@/lib/supabase/queries'
 import { TEAM_LOGOS } from '@/lib/teams'
@@ -91,7 +92,10 @@ export default function TeamResults({ team, tournamentId, logoByTeam, onClose }:
   // Solo partidos jugados (con marcador)
   const played = results.filter((r) => r.home_score !== null && r.away_score !== null)
 
-  return (
+  // Portal a <body>: siempre por encima del menú inferior
+  if (typeof document === 'undefined') return null
+
+  return createPortal(
     <div
       className={`fixed inset-0 z-50 touch-none transition-colors duration-300 ${visible && dragY === 0 ? 'bg-black/70' : 'bg-black/0'}`}
       onClick={close}
@@ -190,6 +194,7 @@ export default function TeamResults({ team, tournamentId, logoByTeam, onClose }:
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }

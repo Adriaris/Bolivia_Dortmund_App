@@ -219,13 +219,16 @@ input[type='date'] {
 
 /* ── Movimiento ─────────────────────────────────────────────────────────────
    Entrada de página: fundido corto (solo opacidad: un transform en <main>
-   convertiría los modales `position: fixed` en hijos suyos mientras dura). */
+   convertiría los modales `position: fixed` en hijos suyos mientras dura).
+   SIN `both`/`forwards`: una animación de opacidad que se queda "rellenando" al
+   terminar mantiene <main> como contexto de apilamiento para siempre, y todo lo
+   que vive dentro (z-50 incluido) queda por debajo del menú inferior (z-30). */
 @keyframes page-in {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
 main {
-  animation: page-in 0.22s ease-out both;
+  animation: page-in 0.22s ease-out;
 }
 
 /* Modales y hojas: el fondo se funde y el panel sube (móvil) o se acerca

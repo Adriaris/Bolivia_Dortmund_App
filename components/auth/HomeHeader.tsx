@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { LogOut, ShieldCheck } from 'lucide-react'
 import { OUR_LOGO_STARS } from '@/lib/teams'
 import { useAuth } from './AuthProvider'
@@ -71,7 +72,10 @@ function AdminSheet({ onLogout, onClose }: { onLogout: () => void; onClose: () =
   useScrollLock()
   const { closing, requestClose } = useAnimatedClose(onClose)
 
-  return (
+  // Portal a <body>: dentro del header sticky (z-10) quedaría bajo el menú inferior
+  if (typeof document === 'undefined') return null
+
+  return createPortal(
     <div
       data-closing={closing || undefined}
       className={`modal-backdrop fixed inset-0 z-50 bg-black/70 touch-none ${closing ? 'pointer-events-none' : ''}`}
@@ -93,6 +97,7 @@ function AdminSheet({ onLogout, onClose }: { onLogout: () => void; onClose: () =
           Cerrar sesión
         </button>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
