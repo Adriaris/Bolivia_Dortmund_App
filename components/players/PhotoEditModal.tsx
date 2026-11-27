@@ -100,6 +100,7 @@ export default function PhotoEditModal({ player, asAdmin = false, onClose, onCha
           <PlayerAvatar
             player={current}
             className="w-32 h-32"
+            showNumber={false}
             fallbackClassName="bg-bol-yellow text-black text-4xl font-black"
           />
           {busy === 'upload' && (

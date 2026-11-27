@@ -127,6 +127,7 @@ export default function PlayerProfileModal({ initial, onClose }: PlayerProfileMo
             <PlayerAvatar
               player={player.name ? full : undefined}
               fallback="initial"
+              showNumber={false}
               className="w-28 h-28 ring-4 ring-[#141414] outline-2 outline-bol-yellow/60"
               fallbackClassName="bg-[#1f1f1f] text-bol-yellow text-5xl font-black"
             />

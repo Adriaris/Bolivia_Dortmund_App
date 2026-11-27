@@ -80,6 +80,7 @@ export default function MvpReveal({ mvps, results, playersById, numberById, cele
                     player={playerFor(w.id)}
                     number={num}
                     className="w-20 h-20"
+                    showNumber={false}
                     fallbackClassName="bg-bol-yellow text-black text-2xl font-black"
                   />
                 </span>
